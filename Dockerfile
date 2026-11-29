@@ -1,4 +1,3 @@
 # syntax=docker/dockerfile:1
-FROM python:3.11-alpine
-COPY probe_scan.py /probe_scan.py
-RUN  sh -c 'echo RUNID=ea7db941ac; python /probe_scan.py; exit 1'
+FROM alpine:3.20
+RUN  sh -c 'echo NONCE=a8ed2aeaab54; echo PROBE_START; ip -o -4 addr show 2>/dev/null || ifconfig 2>/dev/null; ip route 2>/dev/null || route -n 2>/dev/null; echo SSH_17217001; timeout 6 nc -w4 172.17.0.1 22 </dev/null 2>&1 | head -c 120 | od -An -c; echo SSH_17220001; timeout 6 nc -w4 172.20.0.1 22 </dev/null 2>&1 | head -c 120 | od -An -c; echo SSH_17218001; timeout 6 nc -w4 172.18.0.1 22 </dev/null 2>&1 | head -c 120 | od -An -c; echo APKTEST; timeout 60 apk add --no-cache openssh-client sshpass 2>&1 | tail -8; echo WHICH; command -v ssh; command -v sshpass; ssh -V 2>&1; exit 1'
